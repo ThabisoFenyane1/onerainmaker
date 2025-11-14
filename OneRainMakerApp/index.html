@@ -1,0 +1,1725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OneRainMaker - Login</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Feather Icons CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <style>
+        /* Use the Inter font family */
+        body {
+            font-family: "Inter", sans-serif;
+        }
+
+        /* Custom style for the active sidebar link */
+        #sidebar-nav a.active-link {
+            background-color: #3b82f6; /* blue-500 */
+            color: white;
+        }
+        
+        #sidebar-nav a.active-link svg {
+            color: white;
+        }
+
+        /* Custom style for the active horizontal nav link */
+        #nav-links-container a.active-link {
+            border-bottom-width: 2px;
+            border-color: #3b82f6; /* blue-500 */
+            color: #3b82f6; /* blue-500 */
+        }
+        
+        #nav-links-container a.active-link svg {
+            color: #3b82f6; /* blue-500 */
+        }
+
+        /* Helper class to hide elements */
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <!-- =========== LOGIN PAGE =========== -->
+    <div id="login-page" class="flex flex-col items-center justify-center min-h-screen p-4">
+        <div class="w-full max-w-md">
+            <!-- Logo and Title -->
+            <div class="flex flex-col items-center mb-6">
+                <div class="bg-blue-600 p-3 rounded-lg text-white">
+                    <i data-feather="box" class="w-10 h-10"></i>
+                </div>
+                <h1 class="text-4xl font-bold text-gray-800 mt-4">OneRainMaker</h1>
+                <p class="text-gray-600 mt-1">Tablet Distribution & Tracking Web Application</p>
+                <p class="text-sm text-gray-500 mt-1">Powered by Bongani Rainmaker</p>
+            </div>
+
+            <!-- Sign In Card -->
+            <div class="bg-white p-8 rounded-lg shadow-md">
+                <h2 class="text-2xl font-semibold text-gray-800">Sign In</h2>
+                <p class="text-gray-500 mb-6">Access your dashboard to manage tablet distribution</p>
+
+                <form id="login-form">
+                    <div class="mb-4">
+                        <label for="username" class="block text-sm font-medium text-gray-700 mb-1">Username</label>
+                        <input type="text" id="username" name="username" placeholder="Enter username" class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500" required>
+                    </div>
+                    <div class="mb-6">
+                        <label for="password" class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+                        <input type="password" id="password" name="password" placeholder="Enter your password" class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500" required>
+                    </div>
+
+                    <button type="submit" class="w-full bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 font-semibold">
+                        Sign In
+                    </button>
+                    
+                    <p id="login-error" class="text-red-500 text-sm mt-4 text-center hidden"></p>
+                </form>
+            </div>
+
+            <!-- Demo Credentials Card -->
+            <div class="bg-gray-50 p-6 rounded-lg shadow-md mt-6 border border-gray-200">
+                <h3 class="text-lg font-semibold text-gray-700 mb-3">Demo Credentials:</h3>
+                <ul class="text-sm text-gray-600 space-y-2">
+                    <li><strong>Super Admin:</strong> superadmin / admin123</li>
+                    <li><strong>Gauteng Coord:</strong> gauteng_coord / coord123</li>
+                    <li><strong>Limpopo Coord:</strong> limpopo_coord / coord123</li>
+                    <li><strong>Procurement:</strong> procurement / proc123</li>
+                    <li><strong>Warehouse:</strong> warehouse_gp / ware123</li>
+                    <li><strong>Delivery:</strong> delivery / deliv123</li>
+                    <li><strong>School Rep:</strong> school_rep / school123</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="mt-8 text-sm text-gray-500">
+            © 2024 Bongani Rainmaker Education LTSM Solutions
+        </footer>
+    </div>
+
+    <!-- =========== MAIN APP PAGE (Hidden by default) =========== -->
+    <div id="app-page" class="hidden flex flex-col min-h-screen">
+        
+        <!-- --- Header --- -->
+        <header class="bg-white border-b border-gray-200 p-4 flex justify-between items-center">
+            <!-- Logo on left -->
+            <div class="flex items-center">
+                <div class="bg-blue-600 p-2 rounded-lg text-white">
+                    <i data-feather="box" class="w-6 h-6"></i>
+                </div>
+                <h1 class="text-2xl font-bold text-gray-800 ml-3">OneRainMaker</h1>
+            </div>
+            <!-- User info on right -->
+            <div class="flex items-center space-x-4">
+                <button class="text-gray-500 hover:text-gray-700 relative">
+                    <i data-feather="bell" class="w-5 h-5"></i>
+                    <span class="absolute -top-2 -right-2 w-4 h-4 bg-red-500 text-white text-xs rounded-full flex items-center justify-center">5</span>
+                </button>
+                <div class="flex items-center space-x-2">
+                    <div id="user-avatar" class="w-9 h-9 bg-blue-600 rounded-full flex items-center justify-center text-white font-semibold">
+                        <!-- Initials will be injected here -->
+                    </div>
+                    <div>
+                        <div id="user-name" class="font-semibold text-sm text-gray-800"></div>
+                        <div id="user-role" class="text-xs text-gray-500"></div>
+                    </div>
+                </div>
+                <button id="logout-button" class="text-gray-500 hover:text-gray-700 text-sm font-medium">Logout</button>
+            </div>
+        </header>
+
+        <!-- --- Horizontal Navigation --- -->
+        <nav id="horizontal-nav-bar" class="bg-white border-b border-gray-200">
+            <div id="nav-links-container" class="flex space-x-1 p-4 overflow-x-auto">
+                <!-- Nav links will be injected here by JavaScript -->
+            </div>
+        </nav>
+
+        <!-- --- Main Content Area --- -->
+        <main id="main-content" class="flex-1 p-6 lg:p-8 bg-gray-100 overflow-y-auto">
+            
+            <!-- Content pages will be swapped here -->
+
+                    <!-- == Dashboard Content == -->
+                    <div id="content-dashboard" class="page-content">
+                        <h2 id="welcome-message" class="text-3xl font-bold text-gray-800 mb-6">Welcome back, User</h2>
+                        <p class="text-gray-600 mb-8">Here's an overview of the tablet distribution system</p>
+
+                        <!-- Stats Cards -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                            <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200 flex justify-between items-start">
+                                <div>
+                                    <span class="text-sm font-medium text-gray-500">Total Tablets</span>
+                                    <p class="text-3xl font-bold text-gray-800 mt-1">1,400</p>
+                                    
+                                </div>
+                                <i data-feather="package" class="w-6 h-6 text-gray-400"></i>
+                            </div>
+                            <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200 flex justify-between items-start">
+                                <div>
+                                    <span class="text-sm font-medium text-gray-500">In Transit</span>
+                                    <p class="text-3xl font-bold text-gray-800 mt-1">250</p>
+                                    
+                                </div>
+                                <i data-feather="truck" class="w-6 h-6 text-gray-400"></i>
+                            </div>
+                            <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200 flex justify-between items-start">
+                                <div>
+                                    <span class="text-sm font-medium text-gray-500">Schools Served</span>
+                                    <p class="text-3xl font-bold text-gray-800 mt-1">8</p>
+                                    <p class="text-xs text-gray-500 mt-2">Out of 14 target</p>
+                                </div>
+                                <i data-feather="archive" class="w-6 h-6 text-gray-400"></i>
+                            </div>
+                            <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200 flex justify-between items-start">
+                                <div>
+                                    <span class="text-sm font-medium text-gray-500">Delivered</span>
+                                    <p class="text-3xl font-bold text-gray-800 mt-1">750</p>
+                                    
+                                </div>
+                                <i data-feather="check-circle" class="w-6 h-6 text-gray-400"></i>
+                            </div>
+                        </div>
+
+                        <!-- Activity and Alerts -->
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                            <div class="lg:col-span-2 bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+                                <h3 class="text-lg font-semibold text-gray-800 mb-4">Recent Activity</h3>
+                                <div class="space-y-4">
+                                    <div class="flex justify-between items-center p-3 rounded-md hover:bg-gray-50">
+                                        <div>
+                                            <p class="font-medium text-gray-700">Batch Dispatched</p>
+                                            <p class="text-sm text-gray-500">BATCH-GT-003 dispatched to Soweto High School</p>
+                                            <p class="text-xs text-gray-400 mt-1">2 hours ago</p>
+                                        </div>
+                                        <span class="text-xs font-semibold text-blue-600 bg-blue-100 px-3 py-1 rounded-full">In Transit</span>
+                                    </div>
+                                    <div class="flex justify-between items-center p-3 rounded-md hover:bg-gray-50">
+                                        <div>
+                                            <p class="font-medium text-gray-700">Delivery Confirmed</p>
+                                            <p class="text-sm text-gray-500">BATCH-WC-001 delivered to Cape Town Primary</p>
+                                            <p class="text-xs text-gray-400 mt-1">5 hours ago</p>
+                                        </div>
+                                        <span class="text-xs font-semibold text-green-600 bg-green-100 px-3 py-1 rounded-full">Delivered</span>
+                                    </div>
+                                    <div class="flex justify-between items-center p-3 rounded-md hover:bg-gray-50">
+                                        <div>
+                                            <p class="font-medium text-gray-700">New Procurement</p>
+                                            <p class="text-sm text-gray-500">1,100 tablets received from Samsung</p>
+                                            <p class="text-xs text-gray-400 mt-1">1 day ago</p>
+                                        </div>
+                                        <span class="text-xs font-semibold text-purple-600 bg-purple-100 px-3 py-1 rounded-full">Procured</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+                                <h3 class="text-lg font-semibold text-gray-800 mb-4">Alerts & Notifications</h3>
+                                <div class="space-y-4">
+                                    <div class="flex items-start space-x-3">
+                                        <i data-feather="alert-triangle" class="w-5 h-5 text-yellow-500 flex-shrink-0 mt-1"></i>
+                                        <div>
+                                            <p class="font-medium text-gray-700">Delayed Delivery</p>
+                                            <p class="text-sm text-gray-500">BATCH-EC-002 delayed due to weather conditions</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start space-x-3">
+                                        <i data-feather="clock" class="w-5 h-5 text-blue-500 flex-shrink-0 mt-1"></i>
+                                        <div>
+                                            <p class="font-medium text-gray-700">Pending Confirmation</p>
+                                            <p class="text-sm text-gray-500">3 deliveries awaiting school confirmation</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start space-x-3">
+                                        <i data-feather="target" class="w-5 h-5 text-green-500 flex-shrink-0 mt-1"></i>
+                                        <div>
+                                            <p class="font-medium text-gray-700">Target Achieved</p>
+                                            <p class="text-sm text-gray-500">Gauteng province reached 95% distribution</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- == Inventory Content == -->
+                    <div id="content-inventory" class="page-content hidden">
+                        <h2 class="text-3xl font-bold text-gray-800 mb-6">Tablet Inventory</h2>
+                        <p class="text-gray-600 mb-8">Manage and track all tablets in the system</p>
+                        
+                        <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-4">All Tablets</h3>
+                            
+                            <!-- Toolbar -->
+                            <div class="flex flex-col md:flex-row justify-between items-center mb-4 gap-4">
+                                <div class="relative w-full md:w-1/2">
+                                    <input id="inventory-search" type="text" placeholder="Search by serial number, model, or batch..." class="w-full px-4 py-2 border border-gray-300 rounded-md pl-10 focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+                                    <i data-feather="search" class="w-5 h-5 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                                </div>
+                                <div class="flex items-center space-x-2 w-full md:w-auto">
+                                    <button id="filter-btn" class="w-full md:w-auto flex items-center justify-center space-x-2 px-4 py-2 border border-gray-300 rounded-md text-gray-700 hover:bg-gray-50">
+                                        <i data-feather="filter" class="w-4 h-4"></i>
+                                        <span>Filter</span>
+                                    </button>
+                                    <button id="export-btn" class="w-full md:w-auto flex items-center justify-center space-x-2 px-4 py-2 border border-gray-300 rounded-md text-gray-700 hover:bg-gray-50">
+                                        <i data-feather="download" class="w-4 h-4"></i>
+                                        <span>Export</span>
+                                    </button>
+                                    <button id="add-tablet-btn" class="w-full md:w-auto flex items-center justify-center space-x-2 px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700">
+                                        <i data-feather="plus" class="w-4 h-4"></i>
+                                        <span>Add Tablet</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Inventory Table -->
+                            <div class="overflow-x-auto">
+                                <table class="min-w-full divide-y divide-gray-200">
+                                    <thead class="bg-gray-50">
+                                        <tr>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Serial Number</th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Model</th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Batch</th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Province</th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Location</th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Condition</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="inventory-table-body" class="bg-white divide-y divide-gray-200">
+                                        <tr>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">TAB-2024-001</td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Samsung Galaxy Tab A8</td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">BATCH-GT-001</td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Gauteng</td>
+                                            <td class="px-6 py-4 whitespace-nowrap">
+                                                <span class="px-3 py-1 text-xs font-semibold text-green-700 bg-green-100 rounded-full">Received</span>
+                                            </td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Rivonia Primary School</td>
+                                            <td class="px-6 py-4 whitespace-nowrap">
+                                                <span class="px-3 py-1 text-xs font-semibold text-green-700 bg-green-100 rounded-full">excellent</span>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">TAB-2024-002</td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Lenovo Tab M10</td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">BATCH-WC-002</td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Western Cape</td>
+                                            <td class="px-6 py-4 whitespace-nowrap">
+                                                <span class="px-3 py-1 text-xs font-semibold text-blue-700 bg-blue-100 rounded-full">Dispatched</span>
+                                            </td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">In Transit - N1 Highway</td>
+                                            <td class="px-6 py-4 whitespace-nowrap">
+                                                <span class="px-3 py-1 text-xs font-semibold text-green-700 bg-green-100 rounded-full">excellent</span>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">TAB-2024-003</td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Samsung Galaxy Tab A8</td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">BATCH-KZN-001</td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">KwaZulu-Natal</td>
+                                            <td class="px-6 py-4 whitespace-nowrap">
+                                                <span class="px-3 py-1 text-xs font-semibold text-yellow-700 bg-yellow-100 rounded-full">Stored</span>
+                                            </td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Bongani Rainmaker Warehouse - Durban</td>
+                                            <td class="px-6 py-4 whitespace-nowrap">
+                                                <span class="px-3 py-1 text-xs font-semibold text-green-700 bg-green-100 rounded-full">excellent</span>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- == Tracking Content == -->
+                    <div id="content-tracking" class="page-content hidden">
+                        <h2 class="text-3xl font-bold text-gray-800 mb-6">Tablet Tracking</h2>
+                        <p class="text-gray-600 mb-8">Track tablets in real-time through the distribution pipeline</p>
+
+                        <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200 mb-8">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-4">Track Your Tablet</h3>
+                            <p class="text-gray-500 mb-4">Enter serial number, QR code, or batch number</p>
+                            <div class="flex flex-col md:flex-row items-center space-y-2 md:space-y-0 md:space-x-2">
+                                <div class="relative w-full">
+                                    <input id="tracking-search-input" type="text" placeholder="Enter serial, QR, or batch..." class="w-full px-4 py-2 border border-gray-300 rounded-md pl-10 focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+                                    <i data-feather="search" class="w-5 h-5 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                                </div>
+                                <button id="track-btn" class="w-full md:w-auto px-6 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 font-semibold">
+                                    Track
+                                </button>
+                                <button class="w-full md:w-auto flex items-center justify-center space-x-2 px-4 py-2 border border-gray-300 rounded-md text-gray-700 hover:bg-gray-50">
+
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Tracking Details (Mockup for Super Admin view) -->
+                        <div id="tracking-details-container" class="space-y-8 hidden">
+                            <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+                                <h3 class="text-lg font-semibold text-gray-800 mb-4">Tablet Details</h3>
+                                <p id="tablet-serial-qr" class="text-sm text-gray-500 mb-6">TAB-2024-002 / QR-TAB-2024-002</p>
+                                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                                    <div>
+                                        <label class="text-xs font-medium text-gray-500">Model</label>
+                                        <p id="tablet-model" class="text-sm font-semibold text-gray-800">Lenovo Tab M10</p>
+                                    </div>
+                                    <div>
+                                        <label class="text-xs font-medium text-gray-500">Batch Number</label>
+                                        <p id="tablet-batch" class="text-sm font-semibold text-gray-800">BATCH-WC-002</p>
+                                    </div>
+                                    <div>
+                                        <label class="text-xs font-medium text-gray-500">Destination</label>
+                                        <p id="tablet-destination" class="text-sm font-semibold text-gray-800">Table View High School</p>
+                                    </div>
+                                    <div>
+                                        <label class="text-xs font-medium text-gray-500">Province</label>
+                                        <p id="tablet-province" class="text-sm font-semibold text-gray-800">Western Cape</p>
+                                    </div>
+                                    <div>
+                                        <label class="text-xs font-medium text-gray-500">Current Status</label>
+                                        <p id="tablet-status-display"><span class="text-xs font-semibold text-blue-600 bg-blue-100 px-3 py-1 rounded-full">In Transit</span></p>
+                                    </div>
+                                    <div>
+                                        <label class="text-xs font-medium text-gray-500">Expected Delivery</label>
+                                        <p id="tablet-expected-delivery" class="text-sm font-semibold text-gray-800">2024-02-15</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+                                <h3 class="text-lg font-semibold text-gray-800 mb-6">Tracking Timeline</h3>
+                                <div id="tracking-timeline" class="relative pl-6 border-l-2 border-gray-200">
+                                    <!-- Timeline will be generated dynamically -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- No tablet found message -->
+                        <div id="no-tablet-message" class="bg-white p-6 rounded-lg shadow-sm border border-gray-200 text-center hidden">
+                            <i data-feather="alert-circle" class="w-12 h-12 text-gray-400 mx-auto mb-4"></i>
+                            <p class="text-gray-600 text-lg">No tablet found. Please enter a valid serial number, QR code, or batch number.</p>
+                        </div>
+
+                        <!-- Tracking Details (Mockup for Super Admin view) -->
+                        <div id="tracking-details-superadmin" class="space-y-8 hidden">
+                            <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+                                <h3 class="text-lg font-semibold text-gray-800 mb-4">Tablet Details</h3>
+                                <p class="text-sm text-gray-500 mb-6">TAB-2024-002 / QR-TAB-2024-002</p>
+                                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                                    <div>
+                                        <label class="text-xs font-medium text-gray-500">Model</label>
+                                        <p class="text-sm font-semibold text-gray-800">Lenovo Tab M10</p>
+                                    </div>
+                                    <div>
+                                        <label class="text-xs font-medium text-gray-500">Batch Number</label>
+                                        <p class="text-sm font-semibold text-gray-800">BATCH-WC-002</p>
+                                    </div>
+                                    <div>
+                                        <label class="text-xs font-medium text-gray-500">Destination</label>
+                                        <p class="text-sm font-semibold text-gray-800">Table View High School</p>
+                                    </div>
+                                    <div>
+                                        <label class="text-xs font-medium text-gray-500">Province</label>
+                                        <p class="text-sm font-semibold text-gray-800">Western Cape</p>
+                                    </div>
+                                    <div>
+                                        <label class="text-xs font-medium text-gray-500">Current Status</label>
+                                        <p><span class="text-xs font-semibold text-blue-600 bg-blue-100 px-3 py-1 rounded-full">In Transit</span></p>
+                                    </div>
+                                    <div>
+                                        <label class="text-xs font-medium text-gray-500">Expected Delivery</label>
+                                        <p class="text-sm font-semibold text-gray-800">2024-02-15</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+                                <h3 class="text-lg font-semibold text-gray-800 mb-6">Tracking Timeline</h3>
+                                <div class="relative pl-6 border-l-2 border-gray-200">
+                                    <!-- Timeline Item 1 -->
+                                    <div class="mb-8">
+                                        <div class="absolute -left-4 w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
+                                            <i data-feather="check" class="w-5 h-5 text-green-500"></i>
+                                        </div>
+                                        <div class="flex justify-between items-center">
+                                            <p class="font-semibold text-gray-800">Procured</p>
+                                            <span class="text-xs font-semibold text-green-600 bg-green-100 px-3 py-1 rounded-full">Completed</span>
+                                        </div>
+                                        <p class="text-sm text-gray-500">2024-01-15</p>
+                                    </div>
+                                    <!-- Timeline Item 2 -->
+                                    <div class="mb-8">
+                                        <div class="absolute -left-4 w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
+                                            <i data-feather="check" class="w-5 h-5 text-green-500"></i>
+                                        </div>
+                                        <div class="flex justify-between items-center">
+                                            <p class="font-semibold text-gray-800">Warehoused</p>
+                                            <span class="text-xs font-semibold text-green-600 bg-green-100 px-3 py-1 rounded-full">Completed</span>
+                                        </div>
+                                        <p class="text-sm text-gray-500">2024-01-20</p>
+                                    </div>
+                                    <!-- Timeline Item 3 -->
+                                    <div class="mb-8">
+                                        <div class="absolute -left-4 w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
+                                            <i data-feather="check" class="w-5 h-5 text-green-500"></i>
+                                        </div>
+                                        <div class="flex justify-between items-center">
+                                            <p class="font-semibold text-gray-800">Dispatched</p>
+                                            <span class="text-xs font-semibold text-green-600 bg-green-100 px-3 py-1 rounded-full">Completed</span>
+                                        </div>
+                                        <p class="text-sm text-gray-500">2024-02-12</p>
+                                    </div>
+                                    <!-- Timeline Item 4 (Active) -->
+                                    <div class="mb-8">
+                                        <div class="absolute -left-4 w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">
+                                            <i data-feather="truck" class="w-5 h-5 text-blue-500"></i>
+                                        </div>
+                                        <div class="flex justify-between items-center">
+                                            <p class="font-semibold text-gray-800">In Transit</p>
+                                            <span class="text-xs font-semibold text-blue-600 bg-blue-100 px-3 py-1 rounded-full">Current</span>
+                                        </div>
+                                        <p class="text-sm text-gray-500">Vehicle on N1 Highway</p>
+                                    </div>
+                                    <!-- Timeline Item 5 (Pending) -->
+                                    <div class="mb-0">
+                                        <div class="absolute -left-4 w-8 h-8 bg-gray-100 rounded-full flex items-center justify-center">
+                                            <i data-feather="circle" class="w-5 h-5 text-gray-400"></i>
+                                        </div>
+                                        <div class="flex justify-between items-center">
+                                            <p class="font-semibold text-gray-400">Delivered</p>
+                                        </div>
+                                        <p class="text-sm text-gray-400">Pending</p>
+                                    </div> 
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- == Deliveries Content == -->
+                    <div id="content-deliveries" class="page-content hidden">
+                        <h2 class="text-3xl font-bold text-gray-800 mb-6">Delivery Management</h2>
+                        <p class="text-gray-600 mb-8">Track and manage tablet deliveries to schools</p>
+
+                        <!-- Stats Cards -->
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                            <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200 flex justify-between items-start">
+                                <div>
+                                    <span class="text-sm font-medium text-gray-500">Total Deliveries</span>
+                                    <p class="text-3xl font-bold text-gray-800 mt-1">2</p>
+                                </div>
+                                <i data-feather="truck" class="w-6 h-6 text-blue-500"></i>
+                            </div>
+                            <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200 flex justify-between items-start">
+                                <div>
+                                    <span class="text-sm font-medium text-gray-500">In Transit</span>
+                                    <p class="text-3xl font-bold text-gray-800 mt-1">1</p>
+                                </div>
+                                <i data-feather="clock" class="w-6 h-6 text-yellow-500"></i>
+                            </div>
+                            <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200 flex justify-between items-start">
+                                <div>
+                                    <span class="text-sm font-medium text-gray-500">Delivered</span>
+                                    <p class="text-3xl font-bold text-gray-800 mt-1">1</p>
+                                </div>
+                                <i data-feather="check-circle" class="w-6 h-6 text-green-500"></i>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+                            <div class="flex justify-between items-center mb-4">
+                                <h3 class="text-lg font-semibold text-gray-800">All Deliveries</h3>
+                                <div class="relative w-full md:w-1/3">
+                                    <input type="text" placeholder="Search deliveries..." class="w-full px-4 py-2 border border-gray-300 rounded-md pl-10 focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+                                    <i data-feather="search" class="w-5 h-5 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                                </div>
+                            </div>
+
+                            <!-- Deliveries Table -->
+                            <div class="overflow-x-auto">
+                                <table class="min-w-full divide-y divide-gray-200">
+                                    <thead class="bg-gray-50">
+                                        <tr>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Batch Number</th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">School</th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Province</th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Driver</th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Vehicle</th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tablets</th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Dispatch Date</th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Expected Delivery</th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="bg-white divide-y divide-gray-200">
+                                        <tr>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">BATCH-GT-001</td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Polokwane High School</td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Limpopo</td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Sipho Mthembu</td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">GP 123-456</td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">500</td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">2/5/2024</td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">2/10/2024</td>
+                                            <td class="px-6 py-4 whitespace-nowrap">
+                                                <span class="px-3 py-1 text-xs font-semibold text-green-700 bg-green-100 rounded-full">Delivered</span>
+                                            </td>
+                                            <td class="px-6 py-4 whitespace-nowrap">
+                                                <button class="text-blue-600 hover:text-blue-800 text-sm font-medium">View Details</button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">BATCH-WC-002</td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Sandton Primary School</td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Gauteng</td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Thabo Mokoena</td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">WC 789-012</td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">750</td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">2/12/2024</td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">2/15/2024</td>
+                                            <td class="px-6 py-4 whitespace-nowrap">
+                                                <span class="px-3 py-1 text-xs font-semibold text-blue-700 bg-blue-100 rounded-full">In Transit</span>
+                                            </td>
+                                            <td class="px-6 py-4 whitespace-nowrap">
+                                                <button class="text-blue-600 hover:text-blue-800 text-sm font-medium">View Details</button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- == Schools Content == -->
+                    <div id="content-schools" class="page-content hidden">
+                        <h2 class="text-3xl font-bold text-gray-800 mb-6">School Management</h2>
+                        <p class="text-gray-600 mb-8">Manage schools and track device allocation</p>
+                        
+                        <!-- Stats Cards -->
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                            <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200 flex justify-between items-start">
+                                <div>
+                                    <span class="text-sm font-medium text-gray-500">Total Schools</span>
+                                    <p class="text-3xl font-bold text-gray-800 mt-1">2</p>
+                                </div>
+                                <i data-feather="home" class="w-6 h-6 text-blue-500"></i>
+                            </div>
+                            <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200 flex justify-between items-start">
+                                <div>
+                                    <span class="text-sm font-medium text-gray-500">Fully Equipped</span>
+                                    <p class="text-3xl font-bold text-gray-800 mt-1">1</p>
+                                </div>
+                                <i data-feather="check-square" class="w-6 h-6 text-green-500"></i>
+                            </div>
+                            <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200 flex justify-between items-start">
+                                <div>
+                                    <span class="text-sm font-medium text-gray-500">In Progress</span>
+                                    <p class="text-3xl font-bold text-gray-800 mt-1">1</p>
+                                </div>
+                                <i data-feather="loader" class="w-6 h-6 text-yellow-500"></i>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+                            <div class="flex justify-between items-center mb-4">
+                                <h3 class="text-lg font-semibold text-gray-800">Registered Schools</h3>
+                                <div class="relative w-full md:w-1/3">
+                                    <input id="schools-search-input" type="text" placeholder="Search schools..." class="w-full px-4 py-2 border border-gray-300 rounded-md pl-10 focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+                                    <i data-feather="search" class="w-5 h-5 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                                </div>
+                            </div>
+
+                            <!-- School Cards -->
+                            <div id="schools-container" class="space-y-6">
+                                <!-- School 1 -->
+                                <div class="border border-gray-200 rounded-lg p-6 school-card" data-school-id="1" data-school-name="Polokwane High School">
+                                    <div class="flex justify-between items-start mb-4">
+                                        <div>
+                                            <h4 class="text-xl font-semibold text-gray-800">Polokwane High School</h4>
+                                            <p class="text-sm text-gray-500">Capricorn District, Limpopo</p>
+                                        </div>
+                                        <span class="text-xs font-semibold text-green-700 bg-green-100 px-3 py-1 rounded-full">100% Complete</span>
+                                    </div>
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                        <div>
+                                            <h5 class="text-sm font-medium text-gray-700 mb-2">Contact Information</h5>
+                                            <div class="space-y-1 text-sm text-gray-600">
+                                                <p class="flex items-center space-x-2"><i data-feather="mail" class="w-4 h-4 text-gray-400"></i><span>m.maluleke@polokwanehigh.edu.za</span></p>
+                                                <p class="flex items-center space-x-2"><i data-feather="phone" class="w-4 h-4 text-gray-400"></i><span>+27 15 291 3456</span></p>
+                                                <p class="flex items-center space-x-2"><i data-feather="user" class="w-4 h-4 text-gray-400"></i><span>Mrs. M. Maluleke</span></p>
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <h5 class="text-sm font-medium text-gray-700 mb-2">Tablet Allocation</h5>
+                                            <div class="flex justify-between items-center text-sm mb-1">
+                                                <span class="text-gray-600">Received:</span>
+                                                <span class="font-semibold text-gray-800">850 / 850</span>
+                                            </div>
+                                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                                <div class="bg-green-500 h-2 rounded-full" style="width: 100%"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="mt-6 pt-4 border-t border-gray-200 flex flex-col sm:flex-row gap-2">
+                                        <button class="view-details-btn flex-1 sm:flex-none px-3 py-2 border border-gray-300 rounded-md text-gray-700 text-sm hover:bg-gray-50 font-medium">View Details</button>
+                                        <button class="track-deliveries-btn flex-1 sm:flex-none px-3 py-2 border border-gray-300 rounded-md text-gray-700 text-sm hover:bg-gray-50 font-medium">Track Deliveries</button>
+                                    </div>
+                                </div>
+                                <!-- School 2 -->
+                                <div class="border border-gray-200 rounded-lg p-6 school-card" data-school-id="2" data-school-name="Sandton Primary School">
+                                    <div class="flex justify-between items-start mb-4">
+                                        <div>
+                                            <h4 class="text-xl font-semibold text-gray-800">Sandton Primary School</h4>
+                                            <p class="text-sm text-gray-500">Johannesburg Metro, Gauteng</p>
+                                        </div>
+                                        <span class="text-xs font-semibold text-blue-700 bg-blue-100 px-3 py-1 rounded-full">70% Complete</span>
+                                    </div>
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                        <div>
+                                            <h5 class="text-sm font-medium text-gray-700 mb-2">Contact Information</h5>
+                                            <div class="space-y-1 text-sm text-gray-600">
+                                                <p class="flex items-center space-x-2"><i data-feather="mail" class="w-4 h-4 text-gray-400"></i><span>t.mokoena@sandtonprimary.co.za</span></p>
+                                                <p class="flex items-center space-x-2"><i data-feather="phone" class="w-4 h-4 text-gray-400"></i><span>+27 11 234 5678</span></p>
+                                                <p class="flex items-center space-x-2"><i data-feather="user" class="w-4 h-4 text-gray-400"></i><span>Mr. T. Mokoena</span></p>
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <h5 class="text-sm font-medium text-gray-700 mb-2">Tablet Allocation</h5>
+                                            <div class="flex justify-between items-center text-sm mb-1">
+                                                <span class="text-gray-600">Received:</span>
+                                                <span class="font-semibold text-gray-800">420 / 600</span>
+                                            </div>
+                                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                                <div class="bg-blue-500 h-2 rounded-full" style="width: 70%"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="mt-6 pt-4 border-t border-gray-200 flex flex-col sm:flex-row gap-2">
+                                        <button class="view-details-btn flex-1 sm:flex-none px-3 py-2 border border-gray-300 rounded-md text-gray-700 text-sm hover:bg-gray-50 font-medium">View Details</button>
+                                        <button class="track-deliveries-btn flex-1 sm:flex-none px-3 py-2 border border-gray-300 rounded-md text-gray-700 text-sm hover:bg-gray-50 font-medium">Track Deliveries</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- == Reports Content == -->
+                    <div id="content-reports" class="page-content hidden">
+                        <h2 class="text-3xl font-bold text-gray-800 mb-6">Reports & Analytics</h2>
+                        <p class="text-gray-600 mb-8">Generate comprehensive reports on distribution progress</p>
+
+                        <!-- Report Types -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                            <button id="report-inventory-btn" class="report-btn bg-white p-6 rounded-lg shadow-sm border-2 border-blue-500 text-left cursor-pointer hover:shadow-md transition" data-report="inventory">
+                                <i data-feather="package" class="w-8 h-8 text-blue-500 mb-3"></i>
+                                <h4 class="text-lg font-semibold text-gray-800">Inventory Summary</h4>
+                            </button>
+                            <button id="report-delivery-btn" class="report-btn bg-white p-6 rounded-lg shadow-sm border border-gray-200 text-left cursor-pointer hover:border-gray-400 hover:shadow-md transition" data-report="delivery">
+                                <i data-feather="truck" class="w-8 h-8 text-blue-500 mb-3"></i>
+                                <h4 class="text-lg font-semibold text-gray-800">Delivery Performance</h4>
+                            </button>
+                            <button id="report-school-btn" class="report-btn bg-white p-6 rounded-lg shadow-sm border border-gray-200 text-left cursor-pointer hover:border-gray-400 hover:shadow-md transition" data-report="school">
+                                <i data-feather="home" class="w-8 h-8 text-blue-500 mb-3"></i>
+                                <h4 class="text-lg font-semibold text-gray-800">School Coverage</h4>
+                            </button>
+                            <button id="report-compliance-btn" class="report-btn bg-white p-6 rounded-lg shadow-sm border border-gray-200 text-left cursor-pointer hover:border-gray-400 hover:shadow-md transition" data-report="compliance">
+                                <i data-feather="check-square" class="w-8 h-8 text-blue-500 mb-3"></i>
+                                <h4 class="text-lg font-semibold text-gray-800">Compliance Report</h4>
+                            </button>
+                        </div>
+
+                        <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+                            <div class="flex flex-col md:flex-row justify-between items-center mb-6 gap-4">
+                                <h3 id="report-title" class="text-lg font-semibold text-gray-800">Inventory Summary Report</h3>
+                                <div class="flex flex-col sm:flex-row items-center space-y-2 sm:space-y-0 sm:space-x-2 w-full md:w-auto">
+                                    <select id="report-date-range" class="w-full sm:w-auto px-3 py-2 border border-gray-300 rounded-md focus:outline-none">
+                                        <option value="last-month">Last Month</option>
+                                        <option value="last-3-months">Last 3 Months</option>
+                                        <option value="last-6-months">Last 6 Months</option>
+                                        <option value="all-time">All Time</option>
+                                    </select>
+                                    <button id="export-report-btn" class="w-full sm:w-auto flex items-center justify-center space-x-2 px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700">
+                                        <i data-feather="download" class="w-4 h-4"></i>
+                                        <span>Export Report</span>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <!-- Report Stats -->
+                            <div id="report-content" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                                <div class="bg-gray-50 p-6 rounded-lg border border-gray-200">
+                                    <span class="text-sm font-medium text-gray-500">Total Tablets</span>
+                                    <p class="text-4xl font-bold text-gray-800 mt-1">3</p>
+                                    <p class="text-xs text-gray-500 mt-2">Across all statuses</p>
+                                </div>
+                                <div class="bg-gray-50 p-6 rounded-lg border border-gray-200">
+                                    <span class="text-sm font-medium text-gray-500">In Warehouse</span>
+                                    <p class="text-4xl font-bold text-gray-800 mt-1">1</p>
+                                    <p class="text-xs text-gray-500 mt-2">Ready for dispatch</p>
+                                </div>
+                                <div class="bg-gray-50 p-6 rounded-lg border border-gray-200">
+                                    <span class="text-sm font-medium text-gray-500">Delivered</span>
+                                    <p class="text-4xl font-bold text-gray-800 mt-1">1</p>
+                                    <p class="text-xs text-gray-500 mt-2">Successfully received</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- == Analytics Content == -->
+                    <div id="content-analytics" class="page-content hidden">
+                        <h2 class="text-3xl font-bold text-gray-800 mb-6">Analytics Dashboard</h2>
+                        <p class="text-gray-600 mb-8">Comprehensive insights and performance metrics</p>
+
+                        <!-- Stats Cards -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                            <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+                                <span class="text-sm font-medium text-gray-500">Total Devices Tracked</span>
+                                <p class="text-3xl font-bold text-gray-800 mt-1">3</p>
+                                <p class="text-xs text-green-600 mt-2">+12% from last month</p>
+                            </div>
+                            <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+                                <span class="text-sm font-medium text-gray-500">Active Deliveries</span>
+                                <p class="text-3xl font-bold text-gray-800 mt-1">2</p>
+                                <p class="text-xs text-green-600 mt-2">+5% from last month</p>
+                            </div>
+                            <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+                                <span class="text-sm font-medium text-gray-500">Schools Registered</span>
+                                <p class="text-3xl font-bold text-gray-800 mt-1">2</p>
+                                <p class="text-xs text-green-600 mt-2">+15% from last month</p>
+                            </div>
+                            <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+                                <span class="text-sm font-medium text-gray-500">Delivery Success Rate</span>
+                                <p class="text-3xl font-bold text-gray-800 mt-1">50%</p>
+                                <p class="text-xs text-green-600 mt-2">+5% from last month</p>
+                            </div>
+                        </div>
+
+                        <!-- Charts (Static Mockups) -->
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+                            <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+                                <h3 class="text-lg font-semibold text-gray-800 mb-4">Device Distribution by Status</h3>
+                                <div class="space-y-3">
+                                    <div class>
+                                        <div class="flex justify-between text-sm mb-1">
+                                            <span class="font-medium text-gray-600">Procured</span>
+                                            <span class="text-gray-500">0 (0%)</span>
+                                        </div>
+                                        <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                            <div class="bg-purple-500 h-2.5 rounded-full" style="width: 0%"></div>
+                                        </div>
+                                    </div>
+                                    <div class>
+                                        <div class="flex justify-between text-sm mb-1">
+                                            <span class="font-medium text-gray-600">Stored</span>
+                                            <span class="text-gray-500">1 (33%)</span>
+                                        </div>
+                                        <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                            <div class="bg-yellow-500 h-2.5 rounded-full" style="width: 33%"></div>
+                                        </div>
+                                    </div>
+                                    <div class>
+                                        <div class="flex justify-between text-sm mb-1">
+                                            <span class="font-medium text-gray-600">Dispatched</span>
+                                            <span class="text-gray-500">1 (33%)</span>
+                                        </div>
+                                        <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                            <div class="bg-blue-500 h-2.5 rounded-full" style="width: 33%"></div>
+                                        </div>
+                                    </div>
+                                    <div class>
+                                        <div class="flex justify-between text-sm mb-1">
+                                            <span class="font-medium text-gray-600">Delivered</span>
+                                            <span class="text-gray-500">0 (0%)</span>
+                                        </div>
+                                        <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                            <div class="bg-green-500 h-2.5 rounded-full" style="width: 0%"></div>
+                                        </div>
+                                    </div>
+                                    <div class>
+                                        <div class="flex justify-between text-sm mb-1">
+                                            <span class="font-medium text-gray-600">Received</span>
+                                            <span class="text-gray-500">1 (33%)</span>
+                                        </div>
+                                        <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                            <div class="bg-teal-500 h-2.5 rounded-full" style="width: 33%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+                                <h3 class="text-lg font-semibold text-gray-800 mb-4">Provincial Distribution</h3>
+                                <div class="divide-y divide-gray-200">
+                                    <div class="py-4">
+                                        <h4 class="font-semibold text-gray-700">Limpopo</h4>
+                                        <div class="flex justify-between text-sm text-gray-500 mt-1">
+                                            <span>Devices: <span class="font-medium text-gray-800">0</span></span>
+                                            <span>Schools: <span class="font-medium text-gray-800">1</span></span>
+                                        </div>
+                                    </div>
+                                    <div class="py-4">
+                                        <h4 class="font-semibold text-gray-700">Gauteng</h4>
+                                        <div class="flex justify-between text-sm text-gray-500 mt-1">
+                                            <span>Devices: <span class="font-medium text-gray-800">1</span></span>
+                                            <span>Schools: <span class="font-medium text-gray-800">1</span></span>
+                                        </div>
+                                    </div>
+                                    <div class="py-4">
+                                        <h4 class="font-semibold text-gray-700">KwaZulu-Natal</h4>
+                                        <div class="flex justify-between text-sm text-gray-500 mt-1">
+                                            <span>Devices: <span class="font-medium text-gray-800">1</span></span>
+                                            <span>Schools: <span class="font-medium text-gray-800">0</span></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Performance Metrics -->
+                        <h3 class="text-xl font-semibold text-gray-800 mb-6">Performance Metrics</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200 text-center">
+                                <i data-feather="bar-chart-2" class="w-10 h-10 text-blue-500 mx-auto mb-3"></i>
+                                <p class="text-4xl font-bold text-gray-800">50%</p>
+                                <p class="text-sm font-medium text-gray-500">School Coverage Rate</p>
+                            </div>
+                            <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200 text-center">
+                                <i data-feather="trending-up" class="w-10 h-10 text-green-500 mx-auto mb-3"></i>
+                                <p class="text-4xl font-bold text-gray-800">50%</p>
+                                <p class="text-sm font-medium text-gray-500">Delivery Success Rate</p>
+                            </div>
+                            <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200 text-center">
+                                <i data-feather="users" class="w-10 h-10 text-purple-500 mx-auto mb-3"></i>
+                                <p class="text-4xl font-bold text-gray-800">1270</p>
+                                <p class="text-sm font-medium text-gray-500">Total Devices Deployed</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </main>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- DATABASE ---
+        // User database with credentials and role-specific navigation
+        const users = {
+            'superadmin': {
+                name: 'Super Admin',
+                role: 'Admin',
+                password: 'admin123',
+                navLinks: [
+                    { id: 'dashboard', label: 'Dashboard', icon: 'home' },
+                    { id: 'inventory', label: 'Inventory', icon: 'package' },
+                    { id: 'tracking', label: 'Tracking', icon: 'map-pin' },
+                    { id: 'deliveries', label: 'Deliveries', icon: 'truck' },
+                    { id: 'schools', label: 'Schools', icon: 'archive' },
+                    { id: 'reports', label: 'Reports', icon: 'bar-chart-2' },
+                    { id: 'analytics', label: 'Analytics', icon: 'pie-chart' }
+                ]
+            },
+            'gauteng_coord': {
+                name: 'Gauteng Coordinator',
+                role: 'Admin',
+                password: 'coord123',
+                navLinks: [
+                    { id: 'dashboard', label: 'Dashboard', icon: 'home' },
+                    { id: 'inventory', label: 'Inventory', icon: 'package' },
+                    { id: 'tracking', label: 'Tracking', icon: 'map-pin' },
+                    { id: 'deliveries', label: 'Deliveries', icon: 'truck' },
+                    { id: 'schools', label: 'Schools', icon: 'archive' },
+                    { id: 'reports', label: 'Reports', icon: 'bar-chart-2' },
+                    { id: 'analytics', label: 'Analytics', icon: 'pie-chart' }
+                ]
+            },
+            'limpopo_coord': {
+                name: 'Limpopo Coordinator',
+                role: 'Admin',
+                password: 'coord123',
+                navLinks: [
+                    { id: 'dashboard', label: 'Dashboard', icon: 'home' },
+                    { id: 'inventory', label: 'Inventory', icon: 'package' },
+                    { id: 'tracking', label: 'Tracking', icon: 'map-pin' },
+                    { id: 'deliveries', label: 'Deliveries', icon: 'truck' },
+                    { id: 'schools', label: 'Schools', icon: 'archive' },
+                    { id: 'reports', label: 'Reports', icon: 'bar-chart-2' },
+                    { id: 'analytics', label: 'Analytics', icon: 'pie-chart' }
+                ]
+            },
+            'procurement': {
+                name: 'Procurement Officer',
+                role: 'Procurement',
+                password: 'proc123',
+                navLinks: [
+                    { id: 'dashboard', label: 'Dashboard', icon: 'home' },
+                    { id: 'inventory', label: 'Inventory', icon: 'package' },
+                    { id: 'schools', label: 'Schools', icon: 'archive' },
+                    { id: 'reports', label: 'Reports', icon: 'bar-chart-2' }
+                ]
+            },
+            'warehouse_gp': {
+                name: 'Gauteng Warehouse',
+                role: 'Warehouse',
+                password: 'ware123',
+                navLinks: [
+                    { id: 'dashboard', label: 'Dashboard', icon: 'home' },
+                    { id: 'inventory', label: 'Inventory', icon: 'package' },
+                    { id: 'tracking', label: 'Tracking', icon: 'map-pin' },
+                    { id: 'deliveries', label: 'Deliveries', icon: 'truck' },
+                    { id: 'reports', label: 'Reports', icon: 'bar-chart-2' }
+                ]
+            },
+            'delivery': {
+                name: 'Delivery Team',
+                role: 'Delivery',
+                password: 'deliv123',
+                navLinks: [
+                    { id: 'dashboard', label: 'Dashboard', icon: 'home' },
+                    { id: 'tracking', label: 'Tracking', icon: 'map-pin' },
+                    { id: 'deliveries', label: 'Deliveries', icon: 'truck' }
+                ]
+            },
+            'school_rep': {
+                name: 'School Representative',
+                role: 'School',
+                password: 'school123',
+                navLinks: [
+                    { id: 'dashboard', label: 'Dashboard', icon: 'home' }
+                ]
+            }
+        };
+
+        // --- STATE ---
+        let currentUser = null;
+
+        // --- DOM Elements ---
+        const loginPage = document.getElementById('login-page');
+        const appPage = document.getElementById('app-page');
+        const loginForm = document.getElementById('login-form');
+        const loginError = document.getElementById('login-error');
+        const logoutButton = document.getElementById('logout-button');
+        const navLinksContainer = document.getElementById('nav-links-container');
+        const mainContent = document.getElementById('main-content');
+        const welcomeMessage = document.getElementById('welcome-message');
+        const userNameEl = document.getElementById('user-name');
+        const userRoleEl = document.getElementById('user-role');
+        const userAvatarEl = document.getElementById('user-avatar');
+
+        // --- FUNCTIONS ---
+
+        /**
+         * Handles the login form submission
+         */
+        function handleLogin(event) {
+            event.preventDefault();
+            const username = loginForm.username.value.trim();
+            const password = loginForm.password.value.trim();
+
+            const user = users[username];
+
+            if (user && user.password === password) {
+                // Login successful
+                currentUser = user;
+                loginError.classList.add('hidden');
+                loginForm.reset();
+                showAppPage();
+            } else {
+                // Login failed
+                loginError.textContent = 'Invalid username or password.';
+                loginError.classList.remove('hidden');
+            }
+        }
+
+        /**
+         * Handles the logout button click
+         */
+        function handleLogout() {
+            currentUser = null;
+            loginError.classList.add('hidden');
+            appPage.classList.add('hidden');
+            loginPage.classList.remove('hidden');
+        }
+
+        /**
+         * Shows the main application page and populates user data
+         */
+        function showAppPage() {
+            loginPage.classList.add('hidden');
+            
+            // Populate user info in header
+            userNameEl.textContent = currentUser.name;
+            userRoleEl.textContent = currentUser.role;
+            // Create avatar from initials
+            const initials = currentUser.name.split(' ').map(n => n[0]).join('');
+            userAvatarEl.textContent = initials.substring(0, 2);
+            
+            // Populate welcome message
+            welcomeMessage.textContent = `Welcome back, ${currentUser.name}`;
+
+            // Build sidebar navigation
+            navLinksContainer.innerHTML = ''; // Clear existing links
+            currentUser.navLinks.forEach((link, index) => {
+                const a = document.createElement('a');
+                a.href = '#';
+                a.dataset.page = link.id;
+                a.className = 'flex-shrink-0 flex items-center space-x-2 text-gray-600 hover:text-gray-900 px-4 py-2 rounded-t-md font-medium border-b-2 border-transparent';
+                
+                a.innerHTML = `
+                    <i data-feather="${link.icon}" class="w-5 h-5 text-gray-500"></i>
+                    <span>${link.label}</span>
+                `;
+                
+                a.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    showPage(link.id);
+                });
+                
+                navLinksContainer.appendChild(a);
+            });
+
+            // Render icons
+            feather.replace();
+            
+            // Show the app
+            appPage.classList.remove('hidden');
+            
+            // Show the default page (first nav link)
+            if (currentUser.navLinks.length > 0) {
+                showPage(currentUser.navLinks[0].id);
+            }
+        }
+
+        /**
+         * Shows a specific content page and highlights the active nav link
+         * @param {string} pageId - The ID of the page to show (e.g., 'dashboard')
+         */
+        function showPage(pageId) {
+            // Hide all page content
+            const pages = mainContent.querySelectorAll('.page-content');
+            pages.forEach(page => page.classList.add('hidden'));
+
+            // Show the selected page
+            const activePage = document.getElementById(`content-${pageId}`);
+            if (activePage) {
+                activePage.classList.remove('hidden');
+            }
+
+            // Update active link in sidebar
+            const navLinks = navLinksContainer.querySelectorAll('a');
+            navLinks.forEach(link => {
+                if (link.dataset.page === pageId) {
+                    link.classList.add('active-link');
+                } else {
+                    link.classList.remove('active-link');
+                }
+            });
+
+            // Special handling for tracking page mockup
+            const trackingDetails = document.getElementById('tracking-details-superadmin');
+            if (pageId === 'tracking') {
+                if (currentUser.name === 'Super Admin') {
+                    trackingDetails.classList.remove('hidden');
+                } else {
+                    trackingDetails.classList.add('hidden');
+                }
+            }
+        }
+
+        /**
+         * Inventory data for the tablet inventory system
+         */
+        const inventoryData = [
+            { serial: 'TAB-2024-001', model: 'Samsung Galaxy Tab A8', batch: 'BATCH-GT-001', province: 'Gauteng', status: 'Received', location: 'Rivonia Primary School', condition: 'excellent' },
+            { serial: 'TAB-2024-002', model: 'Lenovo Tab M10', batch: 'BATCH-WC-002', province: 'Western Cape', status: 'Dispatched', location: 'In Transit - N1 Highway', condition: 'excellent' },
+            { serial: 'TAB-2024-003', model: 'Samsung Galaxy Tab A8', batch: 'BATCH-KZN-001', province: 'KwaZulu-Natal', status: 'Stored', location: 'Bongani Rainmaker Warehouse - Durban', condition: 'excellent' }
+        ];
+
+        /**
+         * Tracking data with timelines for each tablet
+         */
+        const trackingData = {
+            'TAB-2024-001': {
+                serial: 'TAB-2024-001',
+                qr: 'QR-TAB-2024-001',
+                model: 'Samsung Galaxy Tab A8',
+                batch: 'BATCH-GT-001',
+                destination: 'Rivonia Primary School',
+                province: 'Gauteng',
+                status: 'Received',
+                expectedDelivery: '2024-02-08',
+                timeline: [
+                    { stage: 'Procured', status: 'Completed', date: '2024-01-10', icon: 'check', color: 'green' },
+                    { stage: 'Warehoused', status: 'Completed', date: '2024-01-18', icon: 'check', color: 'green' },
+                    { stage: 'Dispatched', status: 'Completed', date: '2024-02-05', icon: 'check', color: 'green' },
+                    { stage: 'Delivered', status: 'Completed', date: '2024-02-08', icon: 'check-circle', color: 'green', details: 'Received at Rivonia Primary School' }
+                ]
+            },
+            'TAB-2024-002': {
+                serial: 'TAB-2024-002',
+                qr: 'QR-TAB-2024-002',
+                model: 'Lenovo Tab M10',
+                batch: 'BATCH-WC-002',
+                destination: 'Table View High School',
+                province: 'Western Cape',
+                status: 'In Transit',
+                expectedDelivery: '2024-02-15',
+                timeline: [
+                    { stage: 'Procured', status: 'Completed', date: '2024-01-15', icon: 'check', color: 'green' },
+                    { stage: 'Warehoused', status: 'Completed', date: '2024-01-20', icon: 'check', color: 'green' },
+                    { stage: 'Dispatched', status: 'Completed', date: '2024-02-12', icon: 'check', color: 'green' },
+                    { stage: 'In Transit', status: 'Current', date: '2024-02-12', icon: 'truck', color: 'blue', details: 'Vehicle on N1 Highway - ETA 2024-02-15' },
+                    { stage: 'Delivered', status: 'Pending', date: null, icon: 'circle', color: 'gray' }
+                ]
+            },
+            'TAB-2024-003': {
+                serial: 'TAB-2024-003',
+                qr: 'QR-TAB-2024-003',
+                model: 'Samsung Galaxy Tab A8',
+                batch: 'BATCH-KZN-001',
+                destination: 'Bongani Rainmaker Warehouse - Durban',
+                province: 'KwaZulu-Natal',
+                status: 'Stored',
+                expectedDelivery: '2024-03-01',
+                timeline: [
+                    { stage: 'Procured', status: 'Completed', date: '2024-01-25', icon: 'check', color: 'green' },
+                    { stage: 'Warehoused', status: 'Current', date: '2024-02-01', icon: 'package', color: 'blue', details: 'Stored in Durban warehouse' },
+                    { stage: 'Dispatched', status: 'Pending', date: null, icon: 'circle', color: 'gray' },
+                    { stage: 'Delivered', status: 'Pending', date: null, icon: 'circle', color: 'gray' }
+                ]
+            },
+            'BATCH-GT-001': {
+                serial: 'TAB-2024-001',
+                qr: 'QR-TAB-2024-001',
+                model: 'Samsung Galaxy Tab A8',
+                batch: 'BATCH-GT-001',
+                destination: 'Rivonia Primary School',
+                province: 'Gauteng',
+                status: 'Received',
+                expectedDelivery: '2024-02-08',
+                timeline: [
+                    { stage: 'Procured', status: 'Completed', date: '2024-01-10', icon: 'check', color: 'green' },
+                    { stage: 'Warehoused', status: 'Completed', date: '2024-01-18', icon: 'check', color: 'green' },
+                    { stage: 'Dispatched', status: 'Completed', date: '2024-02-05', icon: 'check', color: 'green' },
+                    { stage: 'Delivered', status: 'Completed', date: '2024-02-08', icon: 'check-circle', color: 'green', details: 'Received at Rivonia Primary School' }
+                ]
+            },
+            'BATCH-WC-002': {
+                serial: 'TAB-2024-002',
+                qr: 'QR-TAB-2024-002',
+                model: 'Lenovo Tab M10',
+                batch: 'BATCH-WC-002',
+                destination: 'Table View High School',
+                province: 'Western Cape',
+                status: 'In Transit',
+                expectedDelivery: '2024-02-15',
+                timeline: [
+                    { stage: 'Procured', status: 'Completed', date: '2024-01-15', icon: 'check', color: 'green' },
+                    { stage: 'Warehoused', status: 'Completed', date: '2024-01-20', icon: 'check', color: 'green' },
+                    { stage: 'Dispatched', status: 'Completed', date: '2024-02-12', icon: 'check', color: 'green' },
+                    { stage: 'In Transit', status: 'Current', date: '2024-02-12', icon: 'truck', color: 'blue', details: 'Vehicle on N1 Highway - ETA 2024-02-15' },
+                    { stage: 'Delivered', status: 'Pending', date: null, icon: 'circle', color: 'gray' }
+                ]
+            },
+            'BATCH-KZN-001': {
+                serial: 'TAB-2024-003',
+                qr: 'QR-TAB-2024-003',
+                model: 'Samsung Galaxy Tab A8',
+                batch: 'BATCH-KZN-001',
+                destination: 'Bongani Rainmaker Warehouse - Durban',
+                province: 'KwaZulu-Natal',
+                status: 'Stored',
+                expectedDelivery: '2024-03-01',
+                timeline: [
+                    { stage: 'Procured', status: 'Completed', date: '2024-01-25', icon: 'check', color: 'green' },
+                    { stage: 'Warehoused', status: 'Current', date: '2024-02-01', icon: 'package', color: 'blue', details: 'Stored in Durban warehouse' },
+                    { stage: 'Dispatched', status: 'Pending', date: null, icon: 'circle', color: 'gray' },
+                    { stage: 'Delivered', status: 'Pending', date: null, icon: 'circle', color: 'gray' }
+                ]
+            }
+        };
+
+        /**
+         * Schools data for the schools management system
+         */
+        const schoolsData = [
+            {
+                id: '1',
+                name: 'Polokwane High School',
+                location: 'Capricorn District, Limpopo',
+                completion: '100%',
+                completionColor: 'text-green-700 bg-green-100',
+                email: 'm.maluleke@polokwanehigh.edu.za',
+                phone: '+27 15 291 3456',
+                contact: 'Mrs. M. Maluleke',
+                received: 850,
+                total: 850,
+                progress: 100,
+                progressColor: 'bg-green-500',
+                deliveries: [
+                    { batch: 'BATCH-GT-001', date: '2024-02-05', status: 'Delivered', tablets: 850 }
+                ]
+            },
+            {
+                id: '2',
+                name: 'Sandton Primary School',
+                location: 'Johannesburg Metro, Gauteng',
+                completion: '70%',
+                completionColor: 'text-blue-700 bg-blue-100',
+                email: 't.mokoena@sandtonprimary.co.za',
+                phone: '+27 11 234 5678',
+                contact: 'Mr. T. Mokoena',
+                received: 420,
+                total: 600,
+                progress: 70,
+                progressColor: 'bg-blue-500',
+                deliveries: [
+                    { batch: 'BATCH-WC-002', date: '2024-02-12', status: 'In Transit', tablets: 420 }
+                ]
+            }
+        ];
+
+        /**
+         * Filters and displays schools based on search term
+         */
+        function handleSchoolsSearch(event) {
+            const searchTerm = event.target.value.toLowerCase();
+            const schoolCards = document.querySelectorAll('.school-card');
+            
+            schoolCards.forEach(card => {
+                const schoolName = card.getAttribute('data-school-name').toLowerCase();
+                if (schoolName.includes(searchTerm)) {
+                    card.style.display = '';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        /**
+         * Handles View Details button click
+         */
+        function handleViewDetails(event) {
+            const schoolCard = event.target.closest('.school-card');
+            const schoolName = schoolCard.getAttribute('data-school-name');
+            const school = schoolsData.find(s => s.name === schoolName);
+            
+            if (school) {
+                alert(`\n📍 School Details for: ${school.name}\n\n` +
+                    `📍 Location: ${school.location}\n` +
+                    `📧 Email: ${school.email}\n` +
+                    `📱 Phone: ${school.phone}\n` +
+                    `👤 Contact Person: ${school.contact}\n\n` +
+                    `📊 Tablet Status:\n` +
+                    `   Received: ${school.received} / ${school.total} (${school.progress}%)\n` +
+                    `   Status: ${school.completion} Complete`);
+            }
+        }
+
+        /**
+         * Handles Track Deliveries button click
+         */
+        function handleTrackDeliveries(event) {
+            const schoolCard = event.target.closest('.school-card');
+            const schoolName = schoolCard.getAttribute('data-school-name');
+            const school = schoolsData.find(s => s.name === schoolName);
+            
+            if (school && school.deliveries.length > 0) {
+                let deliveryInfo = `\n🚚 Deliveries for: ${school.name}\n\n`;
+                school.deliveries.forEach((delivery, index) => {
+                    deliveryInfo += `Delivery ${index + 1}:\n` +
+                        `   Batch: ${delivery.batch}\n` +
+                        `   Date: ${delivery.date}\n` +
+                        `   Status: ${delivery.status}\n` +
+                        `   Tablets: ${delivery.tablets}\n\n`;
+                });
+                alert(deliveryInfo);
+            } else {
+                alert(`No deliveries found for ${school.name}`);
+            }
+        }
+
+        /**
+         * Initializes school card event listeners
+         */
+        function initializeSchoolCards() {
+            const viewDetailsButtons = document.querySelectorAll('.view-details-btn');
+            const trackDeliveriesButtons = document.querySelectorAll('.track-deliveries-btn');
+            
+            viewDetailsButtons.forEach(btn => {
+                btn.addEventListener('click', handleViewDetails);
+            });
+            
+            trackDeliveriesButtons.forEach(btn => {
+                btn.addEventListener('click', handleTrackDeliveries);
+            });
+        }
+
+        /**
+         * Reports data with different report types
+         */
+        const reportsData = {
+            inventory: {
+                title: 'Inventory Summary Report',
+                stats: [
+                    { label: 'Total Tablets', value: '3', description: 'Across all statuses' },
+                    { label: 'In Warehouse', value: '1', description: 'Ready for dispatch' },
+                    { label: 'Delivered', value: '1', description: 'Successfully received' }
+                ]
+            },
+            delivery: {
+                title: 'Delivery Performance Report',
+                stats: [
+                    { label: 'Total Deliveries', value: '2', description: 'In current period' },
+                    { label: 'On-Time Deliveries', value: '1', description: '50% success rate' },
+                    { label: 'In Transit', value: '1', description: 'Expected 2024-02-15' }
+                ]
+            },
+            school: {
+                title: 'School Coverage Report',
+                stats: [
+                    { label: 'Schools Registered', value: '2', description: 'Total active schools' },
+                    { label: 'Fully Equipped', value: '1', description: '100% tablet allocation' },
+                    { label: 'In Progress', value: '1', description: '70% tablet allocation' }
+                ]
+            },
+            compliance: {
+                title: 'Compliance Report',
+                stats: [
+                    { label: 'Compliance Rate', value: '100%', description: 'All requirements met' },
+                    { label: 'Documents Filed', value: '3', description: 'Current deliveries' },
+                    { label: 'Audit Status', value: 'Passed', description: 'Last audit: 2024-02-01' }
+                ]
+            }
+        };
+
+        /**
+         * Handles report button clicks
+         */
+        function handleReportClick(event) {
+            const btn = event.target.closest('.report-btn');
+            if (!btn) return;
+            
+            const reportType = btn.getAttribute('data-report');
+            const report = reportsData[reportType];
+            
+            if (report) {
+                displayReport(reportType, report);
+            }
+        }
+
+        /**
+         * Displays the selected report
+         */
+        function displayReport(reportType, report) {
+            const titleEl = document.getElementById('report-title');
+            const contentEl = document.getElementById('report-content');
+            
+            titleEl.textContent = report.title;
+            
+            contentEl.innerHTML = '';
+            report.stats.forEach(stat => {
+                const div = document.createElement('div');
+                div.className = 'bg-gray-50 p-6 rounded-lg border border-gray-200';
+                div.innerHTML = `
+                    <span class="text-sm font-medium text-gray-500">${stat.label}</span>
+                    <p class="text-4xl font-bold text-gray-800 mt-1">${stat.value}</p>
+                    <p class="text-xs text-gray-500 mt-2">${stat.description}</p>
+                `;
+                contentEl.appendChild(div);
+            });
+        }
+
+        /**
+         * Handles export report functionality
+         */
+        function handleExportReport() {
+            const reportTitle = document.getElementById('report-title').textContent;
+            const dateRange = document.getElementById('report-date-range').value;
+            const stats = document.querySelectorAll('#report-content > div');
+            
+            let csvContent = 'data:text/csv;charset=utf-8,';
+            csvContent += `Report: ${reportTitle}\n`;
+            csvContent += `Date Range: ${dateRange}\n`;
+            csvContent += `Generated: ${new Date().toLocaleDateString()}\n\n`;
+            csvContent += `Metric,Value,Description\n`;
+            
+            stats.forEach(stat => {
+                const label = stat.querySelector('span').textContent;
+                const value = stat.querySelector('p').textContent;
+                const description = stat.querySelectorAll('p')[1].textContent;
+                csvContent += `"${label}","${value}","${description}"\n`;
+            });
+            
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement('a');
+            link.setAttribute('href', encodedUri);
+            link.setAttribute('download', `report_${new Date().getTime()}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            alert('Report exported successfully!');
+        }
+
+        function renderTrackingTimeline(tablet) {
+            const timelineContainer = document.getElementById('tracking-timeline');
+            timelineContainer.innerHTML = '';
+            
+            tablet.timeline.forEach((item, index) => {
+                const isLast = index === tablet.timeline.length - 1;
+                const colorMap = {
+                    'green': { bg: 'bg-green-100', text: 'text-green-500' },
+                    'blue': { bg: 'bg-blue-100', text: 'text-blue-500' },
+                    'gray': { bg: 'bg-gray-100', text: 'text-gray-400' }
+                };
+                const colors = colorMap[item.color] || colorMap['gray'];
+                
+                const div = document.createElement('div');
+                div.className = isLast ? 'mb-0' : 'mb-8';
+                div.innerHTML = `
+                    <div class="absolute -left-4 w-8 h-8 ${colors.bg} rounded-full flex items-center justify-center">
+                        <i data-feather="${item.icon}" class="w-5 h-5 ${colors.text}"></i>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <p class="font-semibold ${item.status === 'Pending' ? 'text-gray-400' : 'text-gray-800'}">${item.stage}</p>
+                        <span class="text-xs font-semibold ${
+                            item.status === 'Completed' ? 'text-green-600 bg-green-100' :
+                            item.status === 'Current' ? 'text-blue-600 bg-blue-100' :
+                            'text-gray-600 bg-gray-100'
+                        } px-3 py-1 rounded-full">${item.status}</span>
+                    </div>
+                    <p class="text-sm ${item.status === 'Pending' ? 'text-gray-400' : 'text-gray-500'}">${item.date || 'Pending'}</p>
+                    ${item.details ? `<p class="text-sm text-gray-600 mt-1">${item.details}</p>` : ''}
+                `;
+                timelineContainer.appendChild(div);
+            });
+            
+            // Re-render feather icons
+            feather.replace();
+        }
+
+        /**
+         * Displays tablet tracking details
+         */
+        function displayTabletTracking(tablet) {
+            if (!tablet) {
+                document.getElementById('tracking-details-container').classList.add('hidden');
+                document.getElementById('no-tablet-message').classList.remove('hidden');
+                return;
+            }
+            
+            document.getElementById('no-tablet-message').classList.add('hidden');
+            document.getElementById('tracking-details-container').classList.remove('hidden');
+            
+            // Update tablet details
+            document.getElementById('tablet-serial-qr').textContent = `${tablet.serial} / ${tablet.qr}`;
+            document.getElementById('tablet-model').textContent = tablet.model;
+            document.getElementById('tablet-batch').textContent = tablet.batch;
+            document.getElementById('tablet-destination').textContent = tablet.destination;
+            document.getElementById('tablet-province').textContent = tablet.province;
+            document.getElementById('tablet-expected-delivery').textContent = tablet.expectedDelivery;
+            
+            // Update status badge
+            const statusBadge = document.getElementById('tablet-status-display');
+            const statusColorMap = {
+                'Received': 'text-green-600 bg-green-100',
+                'Dispatched': 'text-blue-600 bg-blue-100',
+                'In Transit': 'text-blue-600 bg-blue-100',
+                'Stored': 'text-yellow-600 bg-yellow-100'
+            };
+            statusBadge.innerHTML = `<span class="text-xs font-semibold ${statusColorMap[tablet.status] || 'text-gray-600 bg-gray-100'} px-3 py-1 rounded-full">${tablet.status}</span>`;
+            
+            // Render timeline
+            renderTrackingTimeline(tablet);
+        }
+
+        /**
+         * Handles tracking search functionality
+         */
+        function handleTrackTablet() {
+            const searchInput = document.getElementById('tracking-search-input');
+            const searchValue = searchInput.value.trim().toUpperCase();
+            
+            if (!searchValue) {
+                alert('Please enter a serial number, QR code, or batch number');
+                return;
+            }
+            
+            const tablet = trackingData[searchValue];
+            if (tablet) {
+                displayTabletTracking(tablet);
+            } else {
+                displayTabletTracking(null);
+            }
+        }
+
+        /**
+         * Renders inventory table rows
+         */
+        function renderInventoryTable(dataToRender = inventoryData) {
+            const tableBody = document.getElementById('inventory-table-body');
+            tableBody.innerHTML = '';
+            
+            dataToRender.forEach(tablet => {
+                const statusClass = {
+                    'Received': 'text-green-700 bg-green-100',
+                    'Dispatched': 'text-blue-700 bg-blue-100',
+                    'Stored': 'text-yellow-700 bg-yellow-100',
+                    'In Transit': 'text-blue-700 bg-blue-100'
+                }[tablet.status] || 'text-gray-700 bg-gray-100';
+
+                const conditionClass = {
+                    'excellent': 'text-green-700 bg-green-100',
+                    'good': 'text-blue-700 bg-blue-100',
+                    'fair': 'text-yellow-700 bg-yellow-100',
+                    'poor': 'text-red-700 bg-red-100'
+                }[tablet.condition] || 'text-gray-700 bg-gray-100';
+
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">${tablet.serial}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${tablet.model}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${tablet.batch}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${tablet.province}</td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <span class="px-3 py-1 text-xs font-semibold ${statusClass} rounded-full">${tablet.status}</span>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${tablet.location}</td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <span class="px-3 py-1 text-xs font-semibold ${conditionClass} rounded-full">${tablet.condition}</span>
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+
+        /**
+         * Handles inventory search functionality
+         */
+        function handleInventorySearch(event) {
+            const searchTerm = event.target.value.toLowerCase();
+            const filtered = inventoryData.filter(tablet => 
+                tablet.serial.toLowerCase().includes(searchTerm) ||
+                tablet.model.toLowerCase().includes(searchTerm) ||
+                tablet.batch.toLowerCase().includes(searchTerm) ||
+                tablet.province.toLowerCase().includes(searchTerm) ||
+                tablet.location.toLowerCase().includes(searchTerm)
+            );
+            renderInventoryTable(filtered);
+        }
+
+        /**
+         * Handles inventory filter functionality
+         */
+        function handleInventoryFilter() {
+            const statusOptions = ['All', 'Received', 'Dispatched', 'Stored'];
+            let selectedStatus = prompt('Filter by status:\n' + statusOptions.join('\n'));
+            
+            if (selectedStatus && selectedStatus !== 'All') {
+                const filtered = inventoryData.filter(tablet => tablet.status === selectedStatus);
+                renderInventoryTable(filtered);
+            } else if (selectedStatus === 'All') {
+                renderInventoryTable(inventoryData);
+            }
+        }
+
+        /**
+         * Handles export functionality
+         */
+        function handleInventoryExport() {
+            const tableBody = document.getElementById('inventory-table-body');
+            const rows = Array.from(tableBody.querySelectorAll('tr'));
+            
+            let csvContent = 'data:text/csv;charset=utf-8,Serial Number,Model,Batch,Province,Status,Location,Condition\n';
+            
+            rows.forEach(row => {
+                const cells = Array.from(row.querySelectorAll('td')).map(td => `"${td.textContent.trim()}"`);
+                csvContent += cells.join(',') + '\n';
+            });
+            
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement('a');
+            link.setAttribute('href', encodedUri);
+            link.setAttribute('download', 'tablet_inventory.csv');
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        /**
+         * Handles add tablet functionality
+         */
+        function handleAddTablet() {
+            const serial = prompt('Enter Serial Number (e.g., TAB-2024-004):');
+            if (!serial) return;
+            
+            const model = prompt('Enter Model (e.g., Samsung Galaxy Tab A8):');
+            if (!model) return;
+            
+            const batch = prompt('Enter Batch Number (e.g., BATCH-GT-001):');
+            if (!batch) return;
+            
+            const province = prompt('Enter Province (e.g., Gauteng):');
+            if (!province) return;
+            
+            const status = prompt('Enter Status (Received/Dispatched/Stored):');
+            if (!status) return;
+            
+            const location = prompt('Enter Location:');
+            if (!location) return;
+            
+            const condition = prompt('Enter Condition (excellent/good/fair/poor):');
+            if (!condition) return;
+            
+            const newTablet = { serial, model, batch, province, status, location, condition };
+            inventoryData.push(newTablet);
+            renderInventoryTable(inventoryData);
+            alert(`Tablet ${serial} has been added successfully!`);
+        }
+
+        // --- EVENT LISTENERS ---
+        loginForm.addEventListener('submit', handleLogin);
+        logoutButton.addEventListener('click', handleLogout);
+
+        // Inventory event listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            const searchInput = document.getElementById('inventory-search');
+            const filterBtn = document.getElementById('filter-btn');
+            const exportBtn = document.getElementById('export-btn');
+            const addTabletBtn = document.getElementById('add-tablet-btn');
+            const trackBtn = document.getElementById('track-btn');
+            const trackingSearchInput = document.getElementById('tracking-search-input');
+            const schoolsSearchInput = document.getElementById('schools-search-input');
+            const reportBtns = document.querySelectorAll('.report-btn');
+            const exportReportBtn = document.getElementById('export-report-btn');
+            
+            if (searchInput) searchInput.addEventListener('input', handleInventorySearch);
+            if (filterBtn) filterBtn.addEventListener('click', handleInventoryFilter);
+            if (exportBtn) exportBtn.addEventListener('click', handleInventoryExport);
+            if (addTabletBtn) addTabletBtn.addEventListener('click', handleAddTablet);
+            if (trackBtn) trackBtn.addEventListener('click', handleTrackTablet);
+            if (trackingSearchInput) trackingSearchInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') handleTrackTablet();
+            });
+            if (schoolsSearchInput) schoolsSearchInput.addEventListener('input', handleSchoolsSearch);
+            if (exportReportBtn) exportReportBtn.addEventListener('click', handleExportReport);
+            
+            // Report buttons event listeners
+            reportBtns.forEach(btn => {
+                btn.addEventListener('click', handleReportClick);
+            });
+            
+            // Initialize school card buttons
+            initializeSchoolCards();
+        });
+
+        // Initial icon render for login page
+        feather.replace();
+
+    </script>
+</body>
+</html>
